@@ -23,11 +23,13 @@ function App() {
     localStorage.getItem("studious-theme") === "dark" ? "dark" : "light"
   ));
 
+  // Keep the theme choice across refreshes and apply it at the document root.
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("studious-theme", theme);
   }, [theme]);
 
+  // Load both dashboard lists together after login or when the app is refreshed.
   const loadData = useCallback(async () => {
     const [taskList, sessionList] = await Promise.all([api.listTasks(), api.listSessions()]);
     setTasks(taskList);
@@ -82,6 +84,7 @@ function App() {
     }
   }
 
+  // Update local state only after the matching API request succeeds.
   async function addTask(title, quadrant, due_date) {
     try {
       const task = await api.createTask({ title, quadrant, due_date });
@@ -121,6 +124,7 @@ function App() {
     }
   }, []);
 
+  // Resolve the saved login first so the landing page never flashes over a session.
   if (booting) return <p className="page-container">Loading…</p>;
 
   if (!user) {

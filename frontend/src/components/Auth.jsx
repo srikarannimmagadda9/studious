@@ -14,6 +14,7 @@ function Auth({ onAuthed, initialMode = "login", onBack }) {
     setError("");
   }
 
+  // Both forms share the same submit path; signup adds the name field.
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");

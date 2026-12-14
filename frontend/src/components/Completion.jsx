@@ -1,4 +1,5 @@
 function Completion({ tasks }) {
+  // Progress reflects the tasks currently loaded for the signed-in user.
   const total = tasks.length;
   const completed = tasks.filter((task) => task.is_done).length;
 

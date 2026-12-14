@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from .models import Quadrant
 
 
+# Validate request data and shape the user details returned by auth routes.
 class SignupRequest(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     email: EmailStr

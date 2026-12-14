@@ -14,10 +14,12 @@ from .routers import admin, auth, sessions, tasks
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Make sure the ORM tables exist before the API starts taking requests.
     Base.metadata.create_all(bind=engine)  # creates users, tasks, pomodoro_sessions
     yield
 
 
+# Wire the shared middleware and route groups into the API.
 app = FastAPI(title="Studious API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(

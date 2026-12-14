@@ -1,3 +1,4 @@
+"""Exercise task/session flows, validation, and per-user data isolation."""
 import os
 os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 

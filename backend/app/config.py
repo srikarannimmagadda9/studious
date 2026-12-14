@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Locally, settings can come from .env; Render supplies the same values as env vars.
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./studious.db")
 # Render/Railway sometimes give "postgres://", which SQLAlchemy 2 rejects
 if DATABASE_URL.startswith("postgres://"):

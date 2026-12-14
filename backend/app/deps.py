@@ -6,6 +6,7 @@ from .database import get_db
 from .models import User
 from .security import decode_access_token
 
+# Parse the header here so protected routes can return a consistent 401 response.
 bearer = HTTPBearer(auto_error=False)
 
 
@@ -15,6 +16,7 @@ def get_current_user(
 ) -> User:
     """Use as `user: User = Depends(get_current_user)` in any protected route
     (tasks, pomodoro sessions, ...). Always filter queries by user.id."""
+    # Missing, expired, or unknown-user tokens all mean the same thing to a route.
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Not authenticated",

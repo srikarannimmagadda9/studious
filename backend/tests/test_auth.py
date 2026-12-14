@@ -1,3 +1,4 @@
+"""Cover account auth, token protection, admin gating, and response fields."""
 import os
 os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 

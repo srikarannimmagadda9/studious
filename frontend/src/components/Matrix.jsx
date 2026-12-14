@@ -19,6 +19,7 @@ function Matrix({ tasks, onAddTask, onUpdateTask, onDeleteTask }) {
   const [activeQuadrant, setActiveQuadrant] = useState(null);
   const [activeMenu, setActiveMenu] = useState(null);
 
+  // The parent handles API calls; these actions pass it the user's edits.
   async function addTask(quadrant) {
     const title = newTitle.trim();
     if (!title) return;
@@ -46,6 +47,7 @@ function Matrix({ tasks, onAddTask, onUpdateTask, onDeleteTask }) {
     setActiveMenu(null);
   }
 
+  // Each quadrant filters the shared task list and provides the same task controls.
   function renderQuadrant(quadrant) {
     return (
       <div className="quadrant">

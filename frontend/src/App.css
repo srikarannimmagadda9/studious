@@ -4,6 +4,7 @@
   padding: 0;
 }
 
+/* Shared color tokens keep the light and dark themes in sync. */
 :root {
   color-scheme: light;
   --page-bg: #fff;

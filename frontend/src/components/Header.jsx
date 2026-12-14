@@ -1,3 +1,4 @@
+// The header keeps the main page links and theme control in one place.
 function Header({ page, setPage, onLogout, name, isDark, onToggleTheme }) {
   return (
     <header className="topbar">

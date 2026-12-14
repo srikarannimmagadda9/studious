@@ -7,6 +7,7 @@ function AdminPage({ onUnauthorized }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Ask for the key only when needed; it is never kept in browser storage.
   async function loadUsers(event) {
     event.preventDefault();
     setLoading(true);
@@ -57,6 +58,7 @@ function AdminPage({ onUnauthorized }) {
         <p className="field-hint">The key is cleared after a successful request and is not saved in browser storage.</p>
         {error && <p className="form-error" role="alert">{error}</p>}
 
+        {/* The server returns only the account details this table needs. */}
         {users !== null && (
           <div className="admin-users">
             <h3>Registered users ({users.length})</h3>

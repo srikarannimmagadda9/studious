@@ -20,6 +20,7 @@ class Quadrant(str, enum.Enum):
     eliminate = "eliminate"    # not crucial + not urgent
 
 
+# An account owns its tasks and focus-session history.
 class User(Base):
     __tablename__ = "users"
 
@@ -33,6 +34,7 @@ class User(Base):
     sessions: Mapped[list["PomodoroSession"]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
 
+# Removing a task leaves its saved sessions intact, without the task link.
 class Task(Base):
     __tablename__ = "tasks"
 
@@ -50,6 +52,7 @@ class Task(Base):
     sessions: Mapped[list["PomodoroSession"]] = relationship(back_populates="task")
 
 
+# Only completed focus time is stored here; break timers stay out of Stats.
 class PomodoroSession(Base):
     __tablename__ = "pomodoro_sessions"
 

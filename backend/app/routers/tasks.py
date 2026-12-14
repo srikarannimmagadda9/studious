@@ -18,6 +18,7 @@ def get_owned_task(db: Session, user: User, task_id: int) -> Task:
     return task
 
 
+# All task operations stay within the signed-in user's list.
 @router.get("", response_model=list[TaskOut])
 def list_tasks(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return db.scalars(select(Task).where(Task.user_id == user.id).order_by(Task.id)).all()

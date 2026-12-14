@@ -16,6 +16,7 @@ export class ApiError extends Error {
   }
 }
 
+// Turn FastAPI validation and HTTP responses into messages the forms can show.
 function errorMessage(data) {
   const detail = data?.detail;
   if (typeof detail === "string") return detail;
@@ -26,6 +27,7 @@ function errorMessage(data) {
   return null;
 }
 
+// Attach the signed-in token in one place and keep API errors consistent.
 async function request(path, { method = "GET", body, headers: extraHeaders = {} } = {}) {
   const headers = { ...extraHeaders };
   if (body !== undefined) headers["Content-Type"] = "application/json";

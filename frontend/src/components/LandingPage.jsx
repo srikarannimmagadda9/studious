@@ -10,6 +10,7 @@ function LandingPage({ onLogin, onSignup }) {
       </header>
 
       <main>
+        {/* Introduce the study workflow and let visitors choose login or signup. */}
         <section className="landing-hero">
           <div className="landing-copy">
             <p className="landing-eyebrow">A calmer way to get things done</p>
@@ -29,6 +30,7 @@ function LandingPage({ onLogin, onSignup }) {
             </div>
           </div>
 
+          {/* This static preview shows the dashboard before an account is needed. */}
           <div className="landing-visual" aria-label="Preview of the Studious dashboard">
             <div className="preview-board">
               <div className="preview-header">
@@ -68,6 +70,7 @@ function LandingPage({ onLogin, onSignup }) {
           </div>
         </section>
 
+        {/* A quick feature overview leads into one clear signup prompt. */}
         <section className="landing-features">
           <div className="landing-section-heading">
             <p className="landing-eyebrow">A simple study rhythm</p>

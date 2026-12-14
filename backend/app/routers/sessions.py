@@ -12,6 +12,7 @@ from ..schemas import SessionCreate, SessionOut
 router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 
 
+# Keep history private to its owner and verify task links before saving.
 @router.get("", response_model=list[SessionOut])
 def list_sessions(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return db.scalars(

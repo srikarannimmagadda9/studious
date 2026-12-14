@@ -11,6 +11,7 @@ from ..security import create_access_token, hash_password, verify_password
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+# Signup and login return the same token-and-user shape for the frontend.
 @router.post("/signup", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def signup(body: SignupRequest, db: Session = Depends(get_db)):
     email = body.email.lower()
@@ -23,6 +24,7 @@ def signup(body: SignupRequest, db: Session = Depends(get_db)):
     return TokenResponse(access_token=create_access_token(user.id), user=user)
 
 
+# Check credentials without revealing whether an email address is registered.
 @router.post("/login", response_model=TokenResponse)
 def login(body: LoginRequest, db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == body.email.lower()))

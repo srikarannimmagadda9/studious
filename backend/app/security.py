@@ -6,6 +6,7 @@ import jwt
 from .config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY
 
 
+# Passwords are stored as salted bcrypt hashes, never as plain text.
 def hash_password(password: str) -> str:
     """bcrypt generates a random salt and embeds it in the hash."""
     return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
@@ -18,6 +19,7 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
+# These helpers issue and validate the bearer tokens used by protected routes.
 def create_access_token(user_id: int) -> str:
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     return jwt.encode({"sub": str(user_id), "exp": expire}, SECRET_KEY, algorithm=ALGORITHM)
