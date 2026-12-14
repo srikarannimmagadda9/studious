@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-// ---------------------------------------------------------------------------
-// Study sounds. Everything except TRACKS is generated in the browser with the
-// Web Audio API, so there are no audio files to host and no licensing to worry about.
-//
-// OPTIONAL real music: put mp3 files in frontend/public/audio/ and add one line each
-// below (and log the license in public/audio/CREDITS.md). The "Tracks" tab appears
-// automatically when this list is not empty.
-// ---------------------------------------------------------------------------
+// Ambient sounds and binaural beats are generated in the browser; optional tracks
+// can be added from licensed files in frontend/public/audio/.
 const TRACKS = [
   // { title: "Soft rain lo-fi", artist: "Artist name", src: "/audio/soft-rain.mp3" },
 ].map((track) => ({ ...track, id: track.src, name: track.title, note: track.artist }));
@@ -71,7 +65,7 @@ function makeNoise(ctx, type) {
   return buffer;
 }
 
-// Starts one sound and returns a handle with its master volume and a stop() function.
+// Each engine returns a stop handle so changing sounds fades out cleanly.
 function startEngine(ctx, kind, item, volume) {
   const master = ctx.createGain();
   master.gain.value = 0;

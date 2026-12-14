@@ -13,6 +13,7 @@ from ..schemas import AdminUserOut
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 
+# A normal login is required too, so the admin key is never the only gate.
 def verify_admin_key(x_admin_key: str = Header(default="", alias="X-Admin-Key")) -> None:
     if not ADMIN_KEY:
         raise HTTPException(
@@ -29,4 +30,5 @@ def list_users(
     _: None = Depends(verify_admin_key),
     db: Session = Depends(get_db),
 ):
+    # AdminUserOut intentionally leaves out password hashes and other auth details.
     return db.scalars(select(User).order_by(User.created_at.desc())).all()

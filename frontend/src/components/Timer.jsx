@@ -23,6 +23,7 @@ function Timer({ tasks, onSessionComplete }) {
   const elapsedSeconds = total - seconds;
   const hasElapsed = elapsedSeconds > 0;
 
+  // Focus time is recorded; breaks only run the countdown and stay out of Stats.
   useEffect(() => {
     if (!running || seconds === 0) return;
 
