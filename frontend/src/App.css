@@ -82,9 +82,25 @@ button:disabled {
 }
 
 .theme-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
   border: 1px solid var(--border-color);
+  border-radius: 50%;
   background: var(--surface-strong);
-  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .theme-toggle:hover {
@@ -323,6 +339,26 @@ button:disabled {
   gap: 10px;
 }
 
+.timer-modes {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  margin-bottom: 15px;
+  background: var(--surface-strong);
+  border-radius: 20px;
+}
+
+.timer-mode-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 16px;
+}
+
+.timer-mode-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
 .timer-actions button {
   flex: 1;
 }
@@ -330,6 +366,10 @@ button:disabled {
 .timer-complete {
   width: 100%;
   margin-top: 10px;
+}
+
+.break-hint {
+  margin-bottom: 15px;
 }
 
 .btn-pill {

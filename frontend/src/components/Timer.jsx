@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 
 const FOCUS_MINUTES = 25;
+const BREAK_SECONDS = 5 * 60;
 // "Demo" runs a 10-second session so a live demo can show a session being saved.
 // It is saved as a normal 25-minute session.
 const LENGTHS = {
@@ -9,6 +10,7 @@ const LENGTHS = {
 };
 
 function Timer({ tasks, onSessionComplete }) {
+  const [mode, setMode] = useState("focus");
   const [length, setLength] = useState("focus");
   const [seconds, setSeconds] = useState(LENGTHS.focus.seconds);
   const [running, setRunning] = useState(false);
@@ -16,7 +18,7 @@ function Timer({ tasks, onSessionComplete }) {
   const [selectedTask, setSelectedTask] = useState("");
   const [notice, setNotice] = useState("");
 
-  const total = LENGTHS[length].seconds;
+  const total = mode === "break" ? BREAK_SECONDS : LENGTHS[length].seconds;
   const untouched = seconds === total;
   const elapsedSeconds = total - seconds;
   const hasElapsed = elapsedSeconds > 0;
@@ -53,11 +55,20 @@ function Timer({ tasks, onSessionComplete }) {
   }, [onSessionComplete, selectedTask, total]);
 
   useEffect(() => {
-    if (seconds === 0 && running) saveSession(FOCUS_MINUTES);
-  }, [seconds, running, saveSession]);
+    if (seconds !== 0 || !running) return;
+
+    if (mode === "break") {
+      setRunning(false);
+      setNotice("Break finished. Ready to focus?");
+      setSeconds(total);
+      return;
+    }
+
+    saveSession(FOCUS_MINUTES);
+  }, [seconds, running, mode, total, saveSession]);
 
   function finishEarly() {
-    if (!hasElapsed) return;
+    if (mode !== "focus" || !hasElapsed) return;
     saveSession(Math.max(1, Math.ceil(elapsedSeconds / 60)));
   }
 
@@ -70,6 +81,14 @@ function Timer({ tasks, onSessionComplete }) {
     setLength(next);
     setRunning(false);
     setSeconds(LENGTHS[next].seconds);
+    setNotice("");
+  }
+
+  function changeMode(next) {
+    setMode(next);
+    setRunning(false);
+    setSeconds(next === "break" ? BREAK_SECONDS : LENGTHS[length].seconds);
+    setNotice("");
   }
 
   function toggle() {
@@ -105,50 +124,75 @@ function Timer({ tasks, onSessionComplete }) {
               {String(minutes).padStart(2, "0")}:{String(remainingSeconds).padStart(2, "0")}
             </div>
 
-            <div className="timer-session">Focus Session</div>
+            <div className="timer-session">{mode === "break" ? "Break" : "Focus Session"}</div>
           </div>
         </div>
 
-        <div className="field-group">
-          <label className="field-label" htmlFor="timer-task">Select Task</label>
-
-          <select
-            id="timer-task"
-            className="select-input"
-            value={selectedTask}
-            disabled={running || !untouched}
-            onChange={(e) => setSelectedTask(e.target.value)}
+        <div className="timer-modes" role="group" aria-label="Timer mode">
+          <button
+            className={`timer-mode-btn ${mode === "focus" ? "is-active" : ""}`}
+            aria-pressed={mode === "focus"}
+            disabled={saving || running || (mode === "focus" && !untouched)}
+            onClick={() => changeMode("focus")}
           >
-            <option value="">Choose a task</option>
-
-            {tasks.filter((task) => !task.is_done).map((task) => (
-              <option key={task.id} value={task.id}>
-                {task.title}
-              </option>
-            ))}
-          </select>
+            Focus
+          </button>
+          <button
+            className={`timer-mode-btn ${mode === "break" ? "is-active" : ""}`}
+            aria-pressed={mode === "break"}
+            disabled={saving || running || (mode === "focus" && !untouched)}
+            onClick={() => changeMode("break")}
+          >
+            5 min break
+          </button>
         </div>
 
-        <div className="field-group">
-          <label className="field-label" htmlFor="timer-length">Length</label>
+        {mode === "focus" ? (
+          <>
+            <div className="field-group">
+              <label className="field-label" htmlFor="timer-task">Select Task</label>
 
-          <select
-            id="timer-length"
-            className="select-input"
-            value={length}
-            disabled={running || !untouched}
-            onChange={(e) => changeLength(e.target.value)}
-          >
-            {Object.entries(LENGTHS).map(([key, option]) => (
-              <option key={key} value={key}>{option.label}</option>
-            ))}
-          </select>
-        </div>
+              <select
+                id="timer-task"
+                className="select-input"
+                value={selectedTask}
+                disabled={running || !untouched || saving}
+                onChange={(e) => setSelectedTask(e.target.value)}
+              >
+                <option value="">Choose a task</option>
+
+                {tasks.filter((task) => !task.is_done).map((task) => (
+                  <option key={task.id} value={task.id}>
+                    {task.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label className="field-label" htmlFor="timer-length">Length</label>
+
+              <select
+                id="timer-length"
+                className="select-input"
+                value={length}
+                disabled={running || !untouched || saving}
+                onChange={(e) => changeLength(e.target.value)}
+              >
+                {Object.entries(LENGTHS).map(([key, option]) => (
+                  <option key={key} value={key}>{option.label}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        ) : (
+          <p className="field-hint break-hint">Take a 5-minute break. Breaks aren’t included in study stats.</p>
+        )}
 
         {notice && <p className="timer-notice" role="status">{notice}</p>}
 
         <div className="timer-actions">
-          <button className="btn-pill btn-solid" disabled={!selectedTask || saving} onClick={toggle}>
+          <button className="btn-pill btn-solid" disabled={(mode === "focus" && !selectedTask) || saving} onClick={toggle}>
             {running ? "Pause" : "Start"}
           </button>
 
@@ -157,10 +201,14 @@ function Timer({ tasks, onSessionComplete }) {
           </button>
         </div>
 
-        <button className="btn-pill btn-outline timer-complete" disabled={!hasElapsed || saving} onClick={finishEarly}>
-          Finish early &amp; save time
-        </button>
-        <p className="field-hint">Early sessions are counted in whole minutes, rounded up.</p>
+        {mode === "focus" && (
+          <>
+            <button className="btn-pill btn-outline timer-complete" disabled={!hasElapsed || saving} onClick={finishEarly}>
+              Finish early &amp; save time
+            </button>
+            <p className="field-hint">Early sessions are counted in whole minutes, rounded up.</p>
+          </>
+        )}
       </div>
     </section>
   );
