@@ -4,9 +4,37 @@
   padding: 0;
 }
 
+:root {
+  color-scheme: light;
+  --page-bg: #fff;
+  --text-color: #1a1a1a;
+  --surface: #eeeae2;
+  --surface-strong: #fff;
+  --border-color: #1a1a1a;
+  --muted-color: #5a564e;
+  --accent: #1a1a1a;
+  --accent-contrast: #eeeae2;
+  --track-color: #fff;
+  --error-color: #9b1c1c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #17191e;
+  --text-color: #ededf0;
+  --surface: #252930;
+  --surface-strong: #30353d;
+  --border-color: #737b89;
+  --muted-color: #b7bdc8;
+  --accent: #e5e7eb;
+  --accent-contrast: #202329;
+  --track-color: #3a4049;
+  --error-color: #ffb4ab;
+}
+
 body {
-  background: white;
-  color: #1a1a1a;
+  background: var(--page-bg);
+  color: var(--text-color);
   font-family: "Space Mono", monospace;
   font-size: 14px;
 }
@@ -19,6 +47,7 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
 }
 
 button:disabled {
@@ -29,7 +58,7 @@ button:disabled {
 /* Header */
 
 .topbar {
-  background: #eeeae2;
+  background: var(--surface);
   padding: 15px 30px;
   display: flex;
   align-items: center;
@@ -53,12 +82,12 @@ button:disabled {
 }
 
 .nav-btn.is-active {
-  background: white;
+  background: var(--surface-strong);
 }
 
 .avatar-circle {
-  background: #1a1a1a;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-contrast);
   border-radius: 50%;
   padding: 10px 15px;
 }
@@ -92,7 +121,7 @@ button:disabled {
 }
 
 .card {
-  background: #eeeae2;
+  background: var(--surface);
   border-radius: 15px;
   padding: 20px;
 }
@@ -118,7 +147,7 @@ button:disabled {
 }
 
 .quadrant {
-  background: white;
+  background: var(--surface-strong);
   border-radius: 10px;
   padding: 15px;
   min-height: 200px;
@@ -153,7 +182,7 @@ button:disabled {
 .task-check-circle {
   width: 18px;
   height: 18px;
-  border: 1px solid black;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -161,8 +190,8 @@ button:disabled {
 }
 
 .task-row.is-done .task-check-circle {
-  background: black;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .due-chip {
@@ -187,6 +216,10 @@ button:disabled {
   width: 100%;
   min-width: 0;
   padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-strong);
+  color: var(--text-color);
 }
 
 .task-menu-wrap {
@@ -197,8 +230,8 @@ button:disabled {
   display: none;
   position: absolute;
   right: 0;
-  background: white;
-  border: 1px solid black;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-color);
   padding: 8px;
   width: 160px;
   z-index: 10;
@@ -230,13 +263,13 @@ button:disabled {
 
 .timer-track {
   fill: none;
-  stroke: white;
+  stroke: var(--track-color);
   stroke-width: 7;
 }
 
 .timer-progress {
   fill: none;
-  stroke: black;
+  stroke: var(--accent);
   stroke-width: 7;
 }
 
@@ -268,9 +301,10 @@ button:disabled {
 .text-input {
   width: 100%;
   padding: 10px;
-  border: 1px solid black;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: white;
+  background: var(--surface-strong);
+  color: var(--text-color);
 }
 
 .timer-actions {
@@ -289,17 +323,18 @@ button:disabled {
 
 .btn-pill {
   padding: 10px 15px;
-  border: 1px solid black;
+  border: 1px solid var(--border-color);
   border-radius: 20px;
 }
 
 .btn-solid {
-  background: black;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .btn-outline {
-  background: white;
+  background: var(--surface-strong);
+  color: var(--text-color);
 }
 
 /* Completion */
@@ -317,14 +352,14 @@ button:disabled {
 
 .progress-track {
   height: 20px;
-  background: white;
+  background: var(--track-color);
   border-radius: 20px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: black;
+  background: var(--accent);
 }
 
 /* Stats */
@@ -358,7 +393,7 @@ button:disabled {
 }
 
 .auth-left {
-  background: #eeeae2;
+  background: var(--surface);
 }
 
 .auth-brand {
@@ -393,8 +428,8 @@ button:disabled {
 }
 
 .auth-tab.is-active {
-  background: black;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .auth-submit {
@@ -406,25 +441,25 @@ button:disabled {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #1a1a1a;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* Errors and notices */
 
 .form-error {
-  color: #9b1c1c;
+  color: var(--error-color);
   margin-bottom: 15px;
 }
 
 .field-hint {
   font-size: 12px;
-  color: #5a564e;
+  color: var(--muted-color);
 }
 
 .app-error {
-  background: #1a1a1a;
-  color: #eeeae2;
+  background: var(--accent);
+  color: var(--accent-contrast);
   padding: 10px 30px;
   display: flex;
   justify-content: space-between;
@@ -433,7 +468,7 @@ select:focus-visible {
 }
 
 .app-error button {
-  color: #eeeae2;
+  color: var(--accent-contrast);
   padding: 5px 10px;
 }
 
@@ -452,7 +487,7 @@ select:focus-visible {
 
 .music-tabs {
   display: flex;
-  background: white;
+  background: var(--surface-strong);
   border-radius: 20px;
   padding: 4px;
 }
@@ -466,8 +501,8 @@ select:focus-visible {
 }
 
 .music-tab.is-active {
-  background: #1a1a1a;
-  color: #eeeae2;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .music-now {
@@ -479,7 +514,7 @@ select:focus-visible {
 
 .music-note {
   font-size: 12px;
-  color: #5a564e;
+  color: var(--muted-color);
 }
 
 .music-controls {
@@ -492,7 +527,7 @@ select:focus-visible {
 .music-btn {
   width: 44px;
   height: 44px;
-  border: 1px solid black;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   font-size: 18px;
 }
@@ -500,8 +535,8 @@ select:focus-visible {
 .music-play {
   width: 54px;
   height: 54px;
-  background: #1a1a1a;
-  color: #eeeae2;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 16px;
 }
 
@@ -514,7 +549,7 @@ select:focus-visible {
 
 .music-volume input {
   flex: 1;
-  accent-color: #1a1a1a;
+  accent-color: var(--accent);
 }
 
 /* Stats charts */
@@ -554,7 +589,7 @@ select:focus-visible {
 
 .bar {
   width: 100%;
-  background: #1a1a1a;
+  background: var(--accent);
   border-radius: 6px 6px 0 0;
 }
 

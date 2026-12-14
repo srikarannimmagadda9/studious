@@ -1,4 +1,4 @@
-function Header({ page, setPage, onLogout, name }) {
+function Header({ page, setPage, onLogout, name, isDark, onToggleTheme }) {
   return (
     <header className="topbar">
       <h1 className="topbar-logo">Studious</h1>
@@ -16,6 +16,10 @@ function Header({ page, setPage, onLogout, name }) {
           onClick={() => setPage("stats")}
         >
           Stats
+        </button>
+
+        <button className="nav-btn" aria-pressed={isDark} onClick={onToggleTheme}>
+          {isDark ? "Light mode" : "Dark mode"}
         </button>
 
         <button className="nav-btn" onClick={onLogout}>

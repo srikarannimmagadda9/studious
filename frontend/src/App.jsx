@@ -16,6 +16,14 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [error, setError] = useState("");
+  const [theme, setTheme] = useState(() => (
+    localStorage.getItem("studious-theme") === "dark" ? "dark" : "light"
+  ));
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("studious-theme", theme);
+  }, [theme]);
 
   const loadData = useCallback(async () => {
     const [taskList, sessionList] = await Promise.all([api.listTasks(), api.listSessions()]);
@@ -30,6 +38,10 @@ function App() {
     setSessions([]);
     setError("");
     setPage("dashboard");
+  }
+
+  function toggleTheme() {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   }
 
   // A failed call: expired login -> back to the login page, anything else -> banner
@@ -110,7 +122,14 @@ function App() {
 
   return (
     <>
-      <Header page={page} setPage={setPage} name={user.name} onLogout={handleLogout} />
+      <Header
+        page={page}
+        setPage={setPage}
+        name={user.name}
+        onLogout={handleLogout}
+        isDark={theme === "dark"}
+        onToggleTheme={toggleTheme}
+      />
 
       {error && (
         <div className="app-error" role="alert">

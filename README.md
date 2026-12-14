@@ -1,7 +1,7 @@
 # Studious
 
 A study dashboard: **Eisenhower matrix** + **Pomodoro timer** (sessions saved per task) + **completion bar**
-+ **stats page** + **study sounds** (binaural beats and ambient noise). React + FastAPI + SQL database.
++ **stats page** + **study sounds** (binaural beats and ambient noise) + **dark mode**. React + FastAPI + SQL database.
 
 ```
 frontend/   React (Vite)         backend/   FastAPI + SQLAlchemy (SQLite locally, Postgres on Render)
