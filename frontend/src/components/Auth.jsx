@@ -1,8 +1,8 @@
 import { useState } from "react";
 import * as api from "../api";
 
-function Auth({ onAuthed }) {
-  const [signup, setSignup] = useState(false);
+function Auth({ onAuthed, initialMode = "login", onBack }) {
+  const [signup, setSignup] = useState(initialMode === "signup");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -49,6 +49,12 @@ function Auth({ onAuthed }) {
 
       <div className="auth-right">
         <div className="auth-form-box">
+          {onBack && (
+            <button className="auth-back-link" type="button" onClick={onBack}>
+              ← Back to home
+            </button>
+          )}
+
           <div className="auth-tabs">
             <button
               type="button"

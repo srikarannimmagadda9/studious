@@ -8,12 +8,14 @@ import MusicPlayer from "./components/MusicPlayer";
 import Stats from "./components/Stats";
 import AdminPage from "./components/AdminPage";
 import Auth from "./components/Auth";
+import LandingPage from "./components/LandingPage";
 import "./App.css";
 
 function App() {
   const [user, setUser] = useState(null); // { id, name, email }
   const [booting, setBooting] = useState(Boolean(api.getToken()));
   const [page, setPage] = useState("dashboard");
+  const [authMode, setAuthMode] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [error, setError] = useState("");
@@ -39,6 +41,7 @@ function App() {
     setSessions([]);
     setError("");
     setPage("dashboard");
+    setAuthMode(null);
   }
 
   function toggleTheme() {
@@ -70,6 +73,7 @@ function App() {
     api.setToken(access_token);
     setUser(authedUser);
     setPage("dashboard");
+    setAuthMode(null);
     setError("");
     try {
       await loadData();
@@ -119,7 +123,24 @@ function App() {
 
   if (booting) return <p className="page-container">Loading…</p>;
 
-  if (!user) return <Auth onAuthed={handleAuthed} />;
+  if (!user) {
+    if (authMode === null) {
+      return (
+        <LandingPage
+          onLogin={() => setAuthMode("login")}
+          onSignup={() => setAuthMode("signup")}
+        />
+      );
+    }
+
+    return (
+      <Auth
+        onAuthed={handleAuthed}
+        initialMode={authMode}
+        onBack={() => setAuthMode(null)}
+      />
+    );
+  }
 
   return (
     <>
@@ -163,6 +184,11 @@ function App() {
 
       {page === "stats" && <Stats tasks={tasks} sessions={sessions} />}
       {page === "admin" && <AdminPage onUnauthorized={handleLogout} />}
+
+      <footer className="app-footer">
+        <span>Studious · Keep your next step clear.</span>
+        <button className="footer-admin-link" onClick={() => setPage("admin")}>Admin</button>
+      </footer>
     </>
   );
 }
