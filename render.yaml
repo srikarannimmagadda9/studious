@@ -12,6 +12,8 @@ services:
         fromDatabase:
           name: studious-db
           property: connectionString
+      - key: ADMIN_KEY
+        sync: false
 
 databases:
   - name: studious-db

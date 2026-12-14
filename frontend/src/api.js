@@ -26,8 +26,8 @@ function errorMessage(data) {
   return null;
 }
 
-async function request(path, { method = "GET", body } = {}) {
-  const headers = {};
+async function request(path, { method = "GET", body, headers: extraHeaders = {} } = {}) {
+  const headers = { ...extraHeaders };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -63,3 +63,6 @@ export const deleteTask = (id) => request(`/tasks/${id}`, { method: "DELETE" });
 // pomodoro sessions
 export const listSessions = () => request("/sessions");
 export const createSession = (session) => request("/sessions", { method: "POST", body: session });
+export const listAdminUsers = (adminKey) => request("/admin/users", {
+  headers: { "X-Admin-Key": adminKey },
+});

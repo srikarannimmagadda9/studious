@@ -422,6 +422,48 @@ button:disabled {
   margin-top: 20px;
 }
 
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-key-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 700px;
+}
+
+.admin-key-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.admin-users h3 {
+  margin-bottom: 12px;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.admin-users-table th {
+  color: var(--muted-color);
+}
+
 .kpi-value {
   font-size: 28px;
   margin-top: 10px;
@@ -699,5 +741,10 @@ select:focus-visible {
   .topbar {
     flex-wrap: wrap;
     gap: 10px;
+  }
+
+  .admin-key-form {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

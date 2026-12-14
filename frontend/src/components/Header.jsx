@@ -19,6 +19,13 @@ function Header({ page, setPage, onLogout, name, isDark, onToggleTheme }) {
         </button>
 
         <button
+          className={`nav-btn ${page === "admin" ? "is-active" : ""}`}
+          onClick={() => setPage("admin")}
+        >
+          Admin
+        </button>
+
+        <button
           className="nav-btn theme-toggle"
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           title={isDark ? "Switch to light mode" : "Switch to dark mode"}

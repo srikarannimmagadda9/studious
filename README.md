@@ -57,6 +57,12 @@ after tables exist, delete the database (or its tables) so they are recreated.
 All routes except signup, login and health need `Authorization: Bearer <token>`, and every query is filtered by
 the logged-in user. Passwords are hashed and salted with bcrypt. The frontend keeps the token in `localStorage`.
 
+## Admin page
+The Admin page requires a signed-in account and a private `ADMIN_KEY` configured in the backend environment.
+Set it in `backend/.env` locally; on Render, add `ADMIN_KEY` in the service's environment settings and use
+Render's **Generate** control. Keep the key private. The page lists user names, emails, and join dates only,
+and does not expose password hashes.
+
 ## Notes
 - **Timer demo:** the timer has a "10 sec (demo)" length so a session can be shown saving live. It is saved as a normal 25 minute session. You can also finish a running session early to save the elapsed time in whole minutes, rounded up.
 - **Study sounds** are generated in the browser (no audio files). Real mp3s are optional: see `frontend/src/components/MusicPlayer.jsx`.

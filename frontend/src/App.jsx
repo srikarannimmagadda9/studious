@@ -6,6 +6,7 @@ import Timer from "./components/Timer";
 import Completion from "./components/Completion";
 import MusicPlayer from "./components/MusicPlayer";
 import Stats from "./components/Stats";
+import AdminPage from "./components/AdminPage";
 import Auth from "./components/Auth";
 import "./App.css";
 
@@ -161,6 +162,7 @@ function App() {
       </main>
 
       {page === "stats" && <Stats tasks={tasks} sessions={sessions} />}
+      {page === "admin" && <AdminPage onUnauthorized={handleLogout} />}
     </>
   );
 }

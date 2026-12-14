@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from . import models  # noqa: F401  (registers tables)
 from .config import CORS_ORIGINS
 from .database import Base, engine
-from .routers import auth, sessions, tasks
+from .routers import admin, auth, sessions, tasks
 
 
 @asynccontextmanager
@@ -31,6 +31,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(tasks.router)
 app.include_router(sessions.router)
+app.include_router(admin.router)
 
 
 @app.get("/api/health")
