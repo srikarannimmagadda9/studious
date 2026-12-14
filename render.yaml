@@ -1,4 +1,4 @@
-# Render Blueprint: web service; PostgreSQL is hosted by Supabase.
+# Render Blueprint: one web service (Docker) + one Postgres database.
 services:
   - type: web
     name: studious
@@ -9,4 +9,10 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: studious-db
+          property: connectionString
+
+databases:
+  - name: studious-db
+    plan: free
