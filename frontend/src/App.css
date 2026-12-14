@@ -81,6 +81,17 @@ button:disabled {
   border-radius: 10px;
 }
 
+.theme-toggle {
+  border: 1px solid var(--border-color);
+  background: var(--surface-strong);
+  font-weight: bold;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
 .nav-btn.is-active {
   background: var(--surface-strong);
 }

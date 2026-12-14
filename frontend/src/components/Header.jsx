@@ -18,7 +18,12 @@ function Header({ page, setPage, onLogout, name, isDark, onToggleTheme }) {
           Stats
         </button>
 
-        <button className="nav-btn" aria-pressed={isDark} onClick={onToggleTheme}>
+        <button
+          className="nav-btn theme-toggle"
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          onClick={onToggleTheme}
+        >
           {isDark ? "Light mode" : "Dark mode"}
         </button>
 
